@@ -1,0 +1,15 @@
+{
+  "template": {
+    "url": "https://github.com/tacogips/ign-template/general-v1",
+    "path": "general-v1",
+    "ref": "main"
+  },
+  "hash": "42bac9a53c0f1faf02ac71abe0bca9217ed0a3425fb22291210acbb416daf238",
+  "metadata": {
+    "generated_at": "2026-12-14T07:09:03.189053+09:00",
+    "generated_by": "ign checkout",
+    "template_name": "general-v1",
+    "template_version": "1.0.0",
+    "ign_version": "0.1.25"
+  }
+}

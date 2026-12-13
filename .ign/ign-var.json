@@ -1,0 +1,6 @@
+{
+  "variables": {
+    "DESCRIPTION": "A general investigation workspace",
+    "PROJECT_NAME": "light-rust"
+  }
+}
