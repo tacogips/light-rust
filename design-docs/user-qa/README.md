@@ -24,3 +24,7 @@ Store questions, pending decisions, and items awaiting user approval.
 2. Include a clear description of the question or decision needed
 3. List available options if applicable
 4. Update this README with the new item
+
+## Light Rust
+
+- [Deployment decisions](pending-scope.md) covers platform support, scheduler scope, nightly and memory limits.
