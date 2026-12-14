@@ -4,12 +4,12 @@
     "path": "general-v1",
     "ref": "main"
   },
-  "hash": "42bac9a53c0f1faf02ac71abe0bca9217ed0a3425fb22291210acbb416daf238",
+  "hash": "47892d7e37f0f03fba034e524e1676cbaac2ef85e7963c4573d13ce91ad76e43",
   "metadata": {
-    "generated_at": "2026-12-14T07:09:03.189053+09:00",
-    "generated_by": "ign checkout",
+    "generated_at": "2026-12-14T18:12:31.008776+09:00",
+    "generated_by": "ign update",
     "template_name": "general-v1",
     "template_version": "1.0.0",
-    "ign_version": "0.1.25"
+    "ign_version": "0.1.26"
   }
 }
