@@ -28,7 +28,7 @@ Plan files should stay under 400 lines to keep them reviewable.
 
 | Plan | Status | Design Reference | Last Updated |
 |------|--------|------------------|--------------|
-| [Fast feedback baseline](active/feedback-baseline.md) | Ready | [Architecture](../design-docs/specs/architecture.md#decision) | 2026-12-14 |
+| [Fast feedback baseline](active/feedback-baseline.md) | In progress | [Architecture](../design-docs/specs/architecture.md#decision) | 2026-12-14 |
 
 ## Completed Plans
 

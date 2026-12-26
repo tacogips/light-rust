@@ -1,6 +1,6 @@
 # Fast feedback baseline
 
-**Status** Ready
+**Status** In progress
 **Created** 2026-12-14
 **Last updated** 2026-12-14
 **Design reference** [Light Rust architecture](../../design-docs/specs/architecture.md#decision)
@@ -12,7 +12,7 @@ Determine whether lightweight diagnostics and scheduling reduce elapsed time fro
 | Task | Dependency | Parallelizable | Deliverable | Status |
 |---|---|---|---|---|
 | 1. Baseline | None | Yes | `design-docs/specs/design-baseline.md` | Ready |
-| 2. Diagnostic coverage | 1 | Yes, on separate hardware or time slots | `design-docs/specs/design-coverage.md` | Pending |
+| 2. Diagnostic coverage | 1 for Bukko, none for the control crate | Yes, on separate hardware or time slots | `design-docs/specs/design-coverage.md` | In progress |
 | 3. Resource contention | 1 | Yes, on separate hardware or time slots | `design-docs/specs/design-contention.md` | Pending |
 | 4. Recommendation | 2 and 3 | No | Decision in `design-docs/specs/architecture.md` | Pending |
 
@@ -26,9 +26,10 @@ Validation requires a repeatable procedure and an explanation of any difference 
 
 ### 2. Compare diagnostic coverage
 
-- [ ] Prepare valid controls and isolated errors covering syntax, imports, missing methods, arity, wrong types, moves, borrows, lifetime errors, macro expansion and cfg-gated tests. Include an edit breaking a caller outside the changed file.
-- [ ] Compare file parsing and warm native rust-analyzer diagnostics against compiler results for the same revision and target configuration. Use the [compiler experiments](../../design-docs/specs/design-compiler.md) for a dependency-only comparison if justified.
-- [ ] Inject rapid successive edits and a workspace reload. Confirm that obsolete or missing diagnostics never become a clean current result.
+- [x] Prepare valid controls and isolated errors covering syntax, imports, missing methods, arity, wrong types, moves, borrows, lifetime errors, macro expansion and cfg-gated tests. Include an edit breaking a caller outside the changed file. Done for the control crate in `prototypes/diagnostic-coverage/cases.json`.
+- [ ] Compare file parsing and warm native rust-analyzer diagnostics against compiler results for the same revision and target configuration. Use the [compiler experiments](../../design-docs/specs/design-compiler.md) for a dependency-only comparison if justified. Done for the control crate. Bukko remains.
+- [ ] Measure resident memory, cold start and false alarms on unmodified Bukko code with pull requests and experimental diagnostics enabled.
+- [ ] Inject rapid successive edits and a workspace reload. Confirm that obsolete or missing diagnostics never become a clean current result. Rapid edits are done for the control crate. The reload case remains.
 - [ ] Measure false positives, missed compiler errors, incomplete responses and time spent repairing late discoveries. Estimate real edit failure frequency separately from intentionally broken fixtures.
 
 Validation requires a per-case matrix. Report unsupported diagnostics explicitly. Do not claim a behavioral test failure is a missed compiler error.
@@ -58,3 +59,5 @@ Validation requires one changed variable per comparison or a clear statement of 
 ### 2026-12-14
 
 Recorded the original observations and defined the comparison. Controlled measurements and implementation remain pending.
+
+Built the coverage harness in Lean and ran it on the control crate. The [findings](../../design-docs/specs/design-coverage.md) changed the architecture to pull requests with experimental diagnostics, added dependents to the fast check scope, and required `--all-targets` at final verification. Workstream 2 continues on Bukko. Workstream 1 has not started.

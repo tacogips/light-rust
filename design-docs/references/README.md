@@ -12,6 +12,7 @@ The [local observations](../specs/notes.md) describe a particular machine and wo
 
 ## Diagnostics and build orchestration
 
+- [LSP pull diagnostics](https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#textDocument_diagnostic) define the request that returns diagnostics for one document on demand.
 - [Native rust-analyzer diagnostics](https://rust-analyzer.github.io/book/diagnostics.html) distinguish built-in analysis from Cargo findings.
 - [rust-analyzer configuration](https://rust-analyzer.github.io/book/configuration.html) covers check-on-save, build scripts and procedural macros.
 - [Cargo check](https://doc.rust-lang.org/cargo/commands/cargo-check.html) defines target selection and errors that require code generation.

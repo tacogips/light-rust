@@ -58,3 +58,6 @@
 
 /.mise/
 mise.local.toml
+
+## lean
+**/.lake

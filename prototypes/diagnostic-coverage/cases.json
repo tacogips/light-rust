@@ -1,0 +1,57 @@
+{
+  "description": "Each case is one find/replace edit applied to the fixture crate. `find` must occur exactly once. `expect` is the ground truth that `cargo check --all-targets` must reproduce.",
+  "cases": [
+    {"id": "control-reorder-operands", "category": "valid control", "file": "src/shapes.rs", "expect": "ok",
+     "find": "Shape::Rect { width, height } => width * height,", "replace": "Shape::Rect { width, height } => height * width,"},
+    {"id": "control-closure-fold", "category": "valid control", "file": "src/shapes.rs", "expect": "ok",
+     "find": "self.shapes.iter().map(Shape::area).sum()", "replace": "self.shapes.iter().map(|s| s.area()).fold(0.0, |acc, a| acc + a)"},
+    {"id": "control-macro-args", "category": "valid control", "file": "src/report.rs", "expect": "ok",
+     "find": "square_sum!(shape.area(), 1.0)", "replace": "square_sum!(shape.area().sqrt(), f64::from(2u8))"},
+
+    {"id": "syntax-missing-operand", "category": "syntax", "file": "src/shapes.rs", "expect": "error",
+     "find": "Shape::Rect { width, height } => width * height,", "replace": "Shape::Rect { width, height } => width * ,"},
+    {"id": "syntax-unclosed-brace", "category": "syntax", "file": "src/shapes.rs", "expect": "error",
+     "find": "    pub fn label(&self) -> &str {\n        &self.label\n    }", "replace": "    pub fn label(&self) -> &str {\n        &self.label\n"},
+
+    {"id": "unresolved-import", "category": "name resolution", "file": "src/report.rs", "expect": "error",
+     "find": "use crate::shapes::{Canvas, Describe, Shape};", "replace": "use crate::shapes::{Canvas, Describe, Polygon, Shape};"},
+    {"id": "unresolved-function", "category": "name resolution", "file": "src/report.rs", "expect": "error",
+     "find": "    shape.scale(2.0)", "replace": "    rescale(shape, 2.0)"},
+    {"id": "private-field-access", "category": "name resolution", "file": "src/report.rs", "expect": "error",
+     "find": "canvas.label())", "replace": "canvas.label)"},
+
+    {"id": "missing-method", "category": "types", "file": "src/report.rs", "expect": "error",
+     "find": "canvas.total_area();", "replace": "canvas.total_areas();"},
+    {"id": "wrong-arity", "category": "types", "file": "src/report.rs", "expect": "error",
+     "find": "    shape.scale(2.0)", "replace": "    shape.scale(2.0, 1.0)"},
+    {"id": "wrong-argument-type", "category": "types", "file": "src/report.rs", "expect": "error",
+     "find": "    shape.scale(2.0)", "replace": "    shape.scale(\"2\")"},
+    {"id": "wrong-return-type", "category": "types", "file": "src/shapes.rs", "expect": "error",
+     "find": "        &self.label\n", "replace": "        self.shapes.len()\n"},
+    {"id": "trait-bound-unsatisfied", "category": "types", "file": "src/report.rs", "expect": "error",
+     "find": "    areas.sort_by(f64::total_cmp);", "replace": "    areas.sort();"},
+    {"id": "non-exhaustive-match", "category": "types", "file": "src/shapes.rs", "expect": "error",
+     "find": "    Rect { width: f64, height: f64 },\n}", "replace": "    Rect { width: f64, height: f64 },\n    Square { side: f64 },\n}"},
+    {"id": "trait-impl-missing-item", "category": "types", "file": "src/shapes.rs", "expect": "error",
+     "find": "    fn sides(&self) -> u32;\n}", "replace": "    fn sides(&self) -> u32;\n    fn name(&self) -> &str;\n}"},
+
+    {"id": "use-after-move", "category": "ownership", "file": "src/shapes.rs", "expect": "error",
+     "find": "    pub fn into_shapes(self) -> Vec<Shape> {\n        self.shapes\n", "replace": "    pub fn into_shapes(self) -> Vec<Shape> {\n        let taken = self.shapes;\n        drop(taken);\n        self.shapes\n"},
+    {"id": "borrow-conflict", "category": "ownership", "file": "src/shapes.rs", "expect": "error",
+     "find": "        self.shapes.push(shape);\n", "replace": "        let first = &self.shapes;\n        self.shapes.push(shape);\n        let _ = first.len();\n"},
+    {"id": "return-local-reference", "category": "ownership", "file": "src/shapes.rs", "expect": "error",
+     "find": "        &self.label\n", "replace": "        let copy = self.label.clone();\n        &copy\n"},
+    {"id": "mutate-through-shared-ref", "category": "ownership", "file": "src/shapes.rs", "expect": "error",
+     "find": "pub fn add(&mut self, shape: Shape) {", "replace": "pub fn add(&self, shape: Shape) {"},
+
+    {"id": "macro-expansion-type-error", "category": "macros and cfg", "file": "src/report.rs", "expect": "error",
+     "find": "square_sum!(shape.area(), 1.0)", "replace": "square_sum!(shape.area(), \"one\")"},
+    {"id": "cfg-test-only-error", "category": "macros and cfg", "file": "src/shapes.rs", "expect": "error",
+     "find": "assert_eq!(canvas.total_area(), 12.0);", "replace": "assert_eq!(canvas.total_areas(), 12.0);"},
+
+    {"id": "cross-file-signature-change", "category": "cross-file", "file": "src/shapes.rs", "expect": "error",
+     "find": "pub fn scale(&self, factor: f64) -> Shape {", "replace": "pub fn scale(&self, factor: f64, _offset: f64) -> Shape {"},
+    {"id": "cross-file-removed-method", "category": "cross-file", "file": "src/shapes.rs", "expect": "error",
+     "find": "    pub fn label(&self) -> &str {\n        &self.label\n    }\n\n", "replace": ""}
+  ]
+}

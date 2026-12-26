@@ -74,6 +74,7 @@ This is `light-rust`, a general-purpose investigation and research workspace man
 ├── .gitignore
 ├── design-docs/
 ├── impl-plans/
+├── prototypes/       # Runnable experiments, one directory each, written in Lean 4
 ├── .claude/          # Claude Code skills, agents, commands, settings
 └── .codex/           # Codex skills
 ```

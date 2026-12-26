@@ -18,6 +18,7 @@ The table reports isolated stdin examples. A positive result means the particula
 | Nightly `-Zno-analysis` | Detected | Detected | Missed | Missed |
 | Stable `--emit=metadata` | Detected | Detected | Detected | Detected |
 
+- A [later run on a multi-module control crate](design-coverage.md) repeated these probes across 20 broken edits. The two parsers found 2 and the dependency-only and no-analysis invocations found 4.
 - Parsing the library root alone does not check externally declared modules. Parse each edited source file. Macro token trees may be well formed even when expanded code is invalid.
 - On the tested installation, `rust-analyzer parse --no-dump` and `--json` both exited successfully on invalid syntax. A JSON error-node search also missed an unclosed body. Use the diagnostic interface for semantic feedback.
 - Dependency-only emission caught missing modules and macros in additional examples. A standalone module with `use super::*` lacks its parent context. Dependencies, conditional compilation and macros must match the real package for meaningful results.
@@ -27,7 +28,7 @@ The table reports isolated stdin examples. A positive result means the particula
 
 ### 1. Keep analysis resident
 
-Start with [native rust-analyzer diagnostics](architecture.md#resident-analysis). Test a few real errors before designing a custom engine. Compare missing diagnostics, false alarms and time to a version-matched result. A persistent parser can also remove most of the process launch cost in the syntax experiment.
+Start with [native rust-analyzer diagnostics](architecture.md#resident-analysis). On the control crate they found 16 of 20 errors and missed only ownership errors. A selective driver is therefore worth building only if it adds borrow checking, which is the one gap left. Compare missing diagnostics, false alarms and time to a version-matched result. A persistent parser can also remove most of the process launch cost in the syntax experiment.
 
 ### 2. Replay a real compiler invocation
 
